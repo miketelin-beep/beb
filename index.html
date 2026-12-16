@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Surprise For You ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg,
+        #ffb6c9, #ffd6e7, #e8c5ff, #ffc1dc);
+    background-size: 400% 400%;
+    animation: backgroundMove 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    padding: 25px 12px;
+}
+
+@keyframes backgroundMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.card {
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    width: 100%;
+    max-width: 430px;
+    padding: 30px 23px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 15px 50px #c94e8b55;
+    position: relative;
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(60px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+h1 {
+    color: #e84379;
+    font-size: 30px;
+    margin-bottom: 10px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {transform: scale(1.06);}
+}
+
+.subtitle {
+    color: #9b5273;
+    margin-bottom: 20px;
+}
+
+.photo-frame {
+    width: 215px;
+    height: 215px;
+    margin: 20px auto;
+    padding: 7px;
+    border-radius: 50%;
+    background: linear-gradient(45deg,
+        #ff4f91, #ffcf70, #d77bff);
+    animation: rotate 5s linear infinite;
+}
+
+.photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 5px solid white;
+    border-radius: 50%;
+    animation: counterRotate 5s linear infinite;
+}
+
+@keyframes rotate {
+    to {transform: rotate(360deg);}
+}
+
+@keyframes counterRotate {
+    to {transform: rotate(-360deg);}
+}
+
+.message {
+    color: #75415d;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+button {
+    border: none;
+    background: linear-gradient(45deg,
+        #ff4f91, #e84379);
+    color: white;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 8px 4px;
+    box-shadow: 0 5px 15px #e8437955;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px #e8437988;
+}
+
+#letter {
+    display: none;
+    margin-top: 22px;
+    padding: 20px;
+    border-radius: 18px;
+    background: #fff0f6;
+    color: #9b426a;
+    line-height: 1.9;
+    text-align: left;
+    animation: appear 1s ease;
+}
+
+#letter h2 {
+    text-align: center;
+    margin-bottom: 12px;
+    color: #e84379;
+}
+
+#typed {
+    white-space: pre-wrap;
+}
+
+.cursor {
+    animation: blink 0.7s infinite;
+}
+
+@keyframes blink {
+    50% {opacity: 0;}
+}
+
+#extra {
+    color: #e84379;
+    font-weight: bold;
+    margin-top: 18px;
+    text-align: center;
+}
+
+#compliment {
+    display: none;
+    margin: 18px 0 0;
+    padding: 14px 16px;
+    border: 1px solid #ffd0e2;
+    border-radius: 14px;
+    background: #fff8fb;
+    color: #e84379;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+#tulip-pop {
+    display: none;
+    margin: 16px auto 0;
+    min-height: 84px;
+    color: #cf3f78;
+    font-size: 58px;
+    line-height: 1;
+    letter-spacing: 2px;
+    text-shadow: 0 8px 18px #cf3f7833;
+    animation: tulipPop 0.8s cubic-bezier(.18,.89,.32,1.28);
+}
+
+@keyframes tulipPop {
+    from {opacity: 0; transform: scale(0.2) translateY(35px);}
+    to {opacity: 1; transform: scale(1) translateY(0);}
+}
+
+.tulip {
+    position: fixed;
+    bottom: -50px;
+    pointer-events: none;
+    z-index: 4;
+    animation: floatUp 6s linear forwards;
+}
+
+.heart, .star {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatUp 7s linear forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-115vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 20px;
+    color: #bd7191;
+    font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Hey, Beautiful! 💗</h1>
+
+    <p class="subtitle">
+        Someone made something special for you...
+    </p>
+
+    <div class="photo-frame">
+        <img src="special.jpg"
+             class="photo"
+             alt="Her beautiful picture">
+    </div>
+
+    <p class="message">
+        Sometimes, words are not enough to express
+        how much someone is appreciated.
+        So, I made this little website just for you. 🌷
+    </p>
+
+    <button onclick="openLetter()">
+        Open Your Letter 💌
+    </button>
+
+    <button onclick="surprise()">
+        One More Surprise! 🎁
+    </button>
+
+    <div id="compliment" aria-live="polite"></div>
+    <div id="tulip-pop" aria-live="polite">🌷🌷🌷</div>
+
+    <div id="letter">
+        <h2>A Letter For You ❤️</h2>
+        <p id="typed"></p>
+        <span class="cursor">|</span>
+        <div id="extra"></div>
+    </div>
+
+    <p class="footer">
+        Made with care, just for you. 💗
+    </p>
+
+</div>
+
+<script>
+
+const loveMessage = `I don't know how to make the
+most beautiful words, but I know
+that I genuinely appreciate you.
+
+Thank you for being yourself.
+Thank you for the little moments,
+the conversations, the smiles,
+and even the simple things you do.
+
+I hope you never forget that
+you deserve kindness, happiness,
+peace, and all the beautiful things
+life has to offer.
+
+No website or message could
+fully express how much I appreciate
+having you in my life.
+
+Keep smiling, okay?
+
+You are someone worth appreciating.
+And this little surprise is just
+a reminder of that.
+
+With appreciation,
+Someone who cares about you. ❤️`;
+
+let index = 0;
+let typing = false;
+
+function openLetter() {
+    const letter = document.getElementById("letter");
+
+    letter.style.display = "block";
+    letter.scrollIntoView({behavior: "smooth"});
+
+    if (typing) return;
+
+    typing = true;
+    const output = document.getElementById("typed");
+
+    function type() {
+        if (index < loveMessage.length) {
+            output.textContent += loveMessage.charAt(index);
+            index++;
+            setTimeout(type, 45);
+        } else {
+            document.querySelector(".cursor").style.display = "none";
+        }
+    }
+
+    type();
+}
+
+function surprise() {
+    const extra = document.getElementById("extra");
+    const compliment = document.getElementById("compliment");
+    const tulipPop = document.getElementById("tulip-pop");
+    const compliments = [
+        "✨ Your smile could brighten even an ordinary day.",
+        "💗 The world feels warmer with someone like you in it.",
+        "🌷 Your kindness is one of the loveliest things about you.",
+        "❤️ You deserve every good thing coming your way.",
+        "✨ Being yourself is already something special."
+    ];
+
+    extra.innerHTML = "✨ Surprise! You deserve a thousand smiles. ❤️";
+    compliment.textContent = compliments[Math.floor(Math.random() * compliments.length)];
+    compliment.style.display = "block";
+    tulipPop.style.display = "block";
+
+    for (let i = 0; i < 35; i++) {
+        setTimeout(createHeart, i * 45);
+    }
+
+    for (let i = 0; i < 18; i++) {
+        setTimeout(createTulip, i * 70);
+    }
+}
+
+function createTulip() {
+    const tulip = document.createElement("div");
+
+    tulip.className = "tulip";
+    tulip.innerHTML = "🌷";
+    tulip.style.left = Math.random() * 100 + "vw";
+    tulip.style.fontSize = (24 + Math.random() * 28) + "px";
+    tulip.style.animationDuration = (4.5 + Math.random() * 3.5) + "s";
+
+    document.body.appendChild(tulip);
+    setTimeout(() => tulip.remove(), 8000);
+}
+
+function createHeart() {
+    const heart = document.createElement("div");
+
+    heart.className = Math.random() > 0.3 ? "heart" : "star";
+    heart.innerHTML = heart.className === "heart" ? "💗" : "✨";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 25) + "px";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 350);
+
+</script>
+
+</body>
+</html>
